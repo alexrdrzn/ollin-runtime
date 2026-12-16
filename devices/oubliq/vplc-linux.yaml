@@ -1,0 +1,23 @@
+schema: ollin-device/1.0
+kind: vplc
+id: oubliq.vplc-linux
+version: 0.1.0
+vendor: Oubliq
+name: "Ollin vPLC (Linux)"
+description: "PLC virtual. Recursos máximos; el proyecto los ajusta."
+runtime:
+  engine: wasm
+  target: x86_64-linux / aarch64-linux
+  abi: ">=1.0 <2.0"
+resources:
+  areas: { I: 16384, Q: 16384, M: 65536 }
+  program_kb: 16384
+  data_kb: 16384
+  retain_bytes: 65536
+  min_cycle_ms: 0.5
+  max_tasks: 16
+capabilities:
+  languages: [st, ld, fbd, sfc, c, rust]
+  float64: hard
+interfaces:
+  - { type: ethernet, protocols: [ollin-link, modbus-tcp] }
